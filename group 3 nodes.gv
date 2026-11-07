@@ -1,0 +1,26 @@
+// --------------------------------------------------------------------------
+  // CENTRAL TARGET OUTCOME NODE (Shared Outcome Node)
+  // --------------------------------------------------------------------------
+  access_to_care [
+    label="Access to reproductive care &\nabortion for pregnant women (14-44)\n[CENTRAL TARGET OUTCOME]", 
+    shape=doubleoctagon, 
+    style="filled,rounded", 
+    fillcolor="#FFCDD2", 
+    color="#B71C1C", 
+    penwidth=3.0,
+    fontsize=11
+  ];
+
+  // --------------------------------------------------------------------------
+  // LOOP R1 NODES: Financial Burden & Geographic Travel Loop (Adopted from Mitchel)
+  // --------------------------------------------------------------------------
+  income_security [label="Income security\n(Structural Determinants)", style="filled,rounded", fillcolor="#EEEAFB", color="#5B50A5"];
+  household_out_of_pocket_spending [label="Household out-of-pocket spending for reproductive care\n(Funding)", style="filled,rounded", fillcolor="#EAF3FB", color="#244C6A"];
+  out_of_state_travel_burden [label="Out-of-state travel burden\n(New: Geographic Access)", style="filled,rounded", fillcolor="#FCE8E6", color="#A52714"];
+
+  // --------------------------------------------------------------------------
+  // LOOP B2 NODES: Infrastructure & Reimbursement Burden Loop (Arelie Orozco)
+  // --------------------------------------------------------------------------
+  obstetric_maternity_care_availability [label="Obstetric/maternity care availability\n(Infrastructure)", style="filled,rounded", fillcolor="#EBF7ED", color="#2E6B38"];
+  medical_device_availability [label="Medical device availability\n(Pharmaceuticals & Devices)", style="filled,rounded", fillcolor="#FFF3E0", color="#E65100"];
+  reimbursement_requirements [label="Reimbursement requirements\n(Enforcement & Accountability)", style="filled,rounded", fillcolor="#EBF7ED", color="#2E6B38"];
