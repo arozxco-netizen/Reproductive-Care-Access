@@ -1,0 +1,246 @@
+// ============================================================================
+// FINAL SYSTEM MAP: Access to Reproductive Care Including Abortion
+// Course: Health Systems & Policy (PUBH 402-51) - Module 7 Final Submission
+// Team: Group 3
+// SYSTEM POPULATION: Pregnant women ages 14-44 in the United States.
+//
+// PARTICIPATION & WORK DIVISION STATEMENT:
+// Team Members (Group 3): Arelie Orozco, Brooke Granger, Sienna Hernandez, Anthony Vuongo
+// Loop Ownership:
+// - Loop R1 (Financial Burden & Geographic Travel): Arelie Orozco
+// - Loop B1 (Clinician Scope & Policy Advocacy): Brooke Granger
+// - Loop R2 (Financing Difficulty & Care Delay): Sienna Hernandez
+// - Loop B2 (Clinical Infrastructure & Reimbursement Drag): Arelie Orozco
+// - Loop R3 (Health Communication & Mutual Aid Safety Net): Anthony Vuongo
+//
+// ============================================================================
+// COMPLETE BIBLIOGRAPHY (RESEARCH SOURCES CONSULTED)
+// ============================================================================
+// [1] Guttmacher Institute (2023). "The High Toll of US Abortion Bans: Nearly One in Five Patients Now Traveling Out of State for Abortion Care." https://www.guttmacher.org/2023/12/high-toll-us-abortion-bans-nearly-one-five-patients-now-traveling-out-state-abortion-care
+// [2] ANSIRH (2024). "Abortion seekers, particularly those who must travel out of state are at higher risk of incurring catastrophic health expenditures." https://www.ansirh.org/research/research/abortion-seekers-particularly-those-who-must-travel-out-state-are-higher-risk
+// [3] KFF (2024). "The Hyde Amendment and Coverage for Abortion Services Under Medicaid in the Post-Roe Era." https://www.kff.org/womens-health-policy/the-hyde-amendment-and-coverage-for-abortion-services-under-medicaid-in-the-post-roe-era/
+// [4] American College of Obstetricians and Gynecologists (2023). "Advanced Practice Clinicians and Abortion Care Provision." https://www.acog.org/advocacy/abortion-is-essential/trending-issues/issue-brief-advanced-practice-clinicians-and-abortion-care-provision
+// [5] World Health Organization (2022). "Abortion care guideline." https://www.who.int/publications/i/item/9789240039483
+// [6] World Health Organization (2025). "Abortion care guideline, 2nd ed." https://www.who.int/publications/i/item/9789240104204
+// [7] March of Dimes (2023). "Nowhere to go: Maternity care deserts across the United States." https://www.marchofdimes.org/maternity-care-deserts-report
+// [8] Shadow et al. (2026). "Health System Policies Following State Abortion Restrictions in the US." JAMA Network Open, 9(8), e2629787. https://doi.org/10.1001/jamanetworkopen.2026.29787
+// [9] Jones, R. K. (2024). Medicaid's role in alleviating some of the financial burden of abortion: Findings from the 2021-2022 Abortion Patient Survey. Perspectives on Sexual and Reproductive Health, 56(3), 244-254. https://doi.org/10.1111/psrh.12250
+// PubMed: https://pubmed.ncbi.nlm.nih.gov/38366736/
+// SIENNA: Five sources published after June 24, 2022: [3], [9], [10], [11], [13].
+// Source [12] retired; teammates' reference numbers preserved.
+// [10] Wasser, O., Ralph, L. J., Kaller, S., & Biggs, M. A. (2024). Catastrophic health expenditures for in-state and out-of-state abortion care. JAMA Network Open, 7(11), e2444146. https://doi.org/10.1001/jamanetworkopen.2024.44146
+// PubMed: https://pubmed.ncbi.nlm.nih.gov/39514227/
+// [11] Mackinnon Krems, J., Grossman, D., Ehrenreich, K., & Ralph, L. (2024). Money and place: Quantifying the types of obstacles associated with seeking an abortion after 10 weeks' gestation, 2019-2020. Contraception, 136, 110476. https://doi.org/10.1016/j.contraception.2024.110476
+// PubMed: https://pubmed.ncbi.nlm.nih.gov/38679274/
+// [13] Weitz, T. A. (2024). Making sense of the economics of abortion in the United States. Perspectives on Sexual and Reproductive Health, 56(3), 199-210. https://doi.org/10.1111/psrh.12288
+//
+// ADDITIONAL MODULE 7 RESEARCH SOURCES (BROOKE GRANGER):
+// [14] Neufeld, L. M. P., & Mark, K. P. (2024). Primary Care Clinicians' Interest In, and Barriers To, Medication Abortion. Journal of the American Board of Family Medicine, 37(4), 680-689. https://doi.org/10.3122/jabfm.2024.240005R1
+// [15] Fine, K., Fiastro, A., Zhang, Y., Shih, G., Godfrey, E. M., Aldrich, D., & Bennett, I. M. (2026). Facilitating Abortion Services in Primary Care Settings After the Loss of Federal Protections. Journal of the American Board of Family Medicine. https://doi.org/10.3122/jabfm.2025.250136R1
+// [16] Willing but unable: Physicians' referral knowledge as barriers to abortion care (2022). SSM - Population Health, 17, 101002. https://doi.org/10.1016/j.ssmph.2021.101002
+// ============================================================================
+
+digraph ReproductiveCareSystem {
+
+  graph [
+    label="Access to Reproductive Care Including Abortion\nFinal System Map & Causal Loop Diagram (Group 3 - Module 7)\nTarget Population: Pregnant Women Ages 14-44 in the United States",
+    labelloc=t,
+    fontsize=16,
+    fontname="Helvetica-Bold",
+    splines=true,
+    overlap=false,
+    nodesep=0.55,
+    ranksep=0.75
+  ];
+
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, penwidth=2.0];
+  edge [fontname="Helvetica-Bold", fontsize=9];
+
+  // --------------------------------------------------------------------------
+  // CENTRAL TARGET OUTCOME NODE (Shared Outcome Node - Integrated)
+  // --------------------------------------------------------------------------
+  access_to_care [
+    label="Access to reproductive care &\nabortion for pregnant women (14-44)\n[CENTRAL TARGET OUTCOME]",
+    shape=doubleoctagon,
+    style="filled,rounded",
+    fillcolor="#FFCDD2",
+    color="#B71C1C",
+    penwidth=3.0,
+    fontsize=11
+  ];
+
+  // --------------------------------------------------------------------------
+  // LOOP R1 NODES: Financial Burden & Geographic Travel Loop (Arelie Orozco)
+  // --------------------------------------------------------------------------
+  income_security [label="Income security\n(Structural Determinants)", style="filled,rounded", fillcolor="#EEEAFB", color="#5B50A5"];
+  household_out_of_pocket_spending [label="Household out-of-pocket spending for reproductive care\n(Funding)", style="filled,rounded", fillcolor="#EAF3FB", color="#244C6A"];
+  out_of_state_travel_burden [label="Out-of-state travel burden\n(New: Geographic Access)", style="filled,rounded", fillcolor="#FCE8E6", color="#A52714"];
+
+  // --------------------------------------------------------------------------
+  // LOOP B2 NODES: Infrastructure & Reimbursement Burden Loop (Arelie Orozco)
+  // --------------------------------------------------------------------------
+  obstetric_maternity_care_availability [label="Obstetric/maternity care availability\n(Infrastructure)", style="filled,rounded", fillcolor="#EBF7ED", color="#2E6B38"];
+  medical_device_availability [label="Medical device availability\n(Pharmaceuticals & Devices)", style="filled,rounded", fillcolor="#FFF3E0", color="#E65100"];
+  reimbursement_requirements [label="Reimbursement requirements\n(Enforcement & Accountability)", style="filled,rounded", fillcolor="#EBF7ED", color="#2E6B38"];
+
+  // OTHER APPROVED TEMPLATE ELEMENTS
+  occupational_stratification_by_race_gender [label="Occupational stratification by race and gender\n(Structural Inequities)", style="filled,rounded", fillcolor="#EEEAFB", color="#5B50A5"];
+  medicaid_enrollment [label="Medicaid enrollment among pregnant women ages 14-44\n(Financing / Insurance)", style="filled,rounded", fillcolor="#EAF3FB", color="#244C6A"];
+  bundled_payment_use [label="Bundled payment use\n(Payment Models)", style="filled,rounded", fillcolor="#EAF3FB", color="#244C6A"];
+  state_scope_of_practice_laws [label="State scope-of-practice laws\n(Federal & State Policy)", style="filled,rounded", fillcolor="#EEEAFB", color="#5B50A5"];
+  primary_care_clinician_supply [label="Primary care clinician supply\n(Workforce)", style="filled,rounded", fillcolor="#EBF7ED", color="#2E6B38"];
+  specialty_care_referral_availability [label="Specialty care referral availability\n(Care Providers)", style="filled,rounded", fillcolor="#EBF7ED", color="#2E6B38"];
+  health_communication_effectiveness [label="Health communication effectiveness\n(Public Health)", style="filled,rounded", fillcolor="#FFF3E0", color="#E65100"];
+
+  // NEW PROPOSED ELEMENTS: Abortion fund capacity (R2 and R3) and policy advocacy (B1)
+  abortion_fund_capacity [label="Abortion fund capacity\n(New: Funding / Practical Support)", style="filled,rounded", fillcolor="#FCE8E6", color="#A52714"];
+  policy_advocacy [label="Policy advocacy\n(New: Public Health)", style="filled,rounded", fillcolor="#FFF3E0", color="#E65100"];
+
+  // NEW ELEMENTS ADDED FOR SIENNA'S R2
+  difficulty_raising_funds [label="Difficulty raising funds for abortion care\n(New: Financing / Access)", style="filled,rounded", fillcolor="#FCE8E6", color="#A52714"];
+  abortion_care_delay [label="Delay in obtaining abortion care\n(New: Care Access)", style="filled,rounded", fillcolor="#FCE8E6", color="#A52714"];
+
+  // --------------------------------------------------------------------------
+  // LOOP R1 (Arelie Orozco)
+  // --------------------------------------------------------------------------
+  income_security -> household_out_of_pocket_spending [label="-", xlabel="R1: Reinforcing loop", color="#5B50A5", penwidth=2.5, comment="[Arelie Orozco - R1] Lower income security increases out-of-pocket care vulnerability [1, 2, 9]"];
+  household_out_of_pocket_spending -> out_of_state_travel_burden [label="+ (delay)", color="#A52714", penwidth=2.5, comment="[Arelie Orozco - R1] High upfront costs delay travel arrangements [1, 2, 10]"];
+  out_of_state_travel_burden -> access_to_care [label="-", color="#A52714", penwidth=2.5, comment="[Arelie Orozco - R1] Travel barriers directly decrease timely care access [1, 2]"];
+  access_to_care -> income_security [label="+ (conditional; delay)", style="dashed", color="#5B50A5", penwidth=2.5, comment="[Arelie Orozco - R1] Timely care prevents forced births and long-term employment/income disruption, conditional on patient resources and state context [2, 4, 13]"];
+
+  // --------------------------------------------------------------------------
+  // LOOP B1 (Brooke Granger - Module 7 Revised)
+  // --------------------------------------------------------------------------
+  state_scope_of_practice_laws -> primary_care_clinician_supply [label="+ (conditional)", xlabel="B1: Balancing loop", style="dashed", color="#5B50A5", penwidth=2.5, comment="[Brooke Granger - B1] Less restrictive laws may allow more existing clinicians to provide abortion care (ACOG 2023). However, this does not automatically increase the total supply of clinicians."];
+  primary_care_clinician_supply -> specialty_care_referral_availability [label="+ (conditional)", style="dashed", color="#2E6B38", penwidth=2.5, comment="[Brooke Granger - B1] More primary care clinicians may improve referrals if specialty care services are available. More direct evidence is needed."];
+  specialty_care_referral_availability -> policy_advocacy [label="-", style="dashed", color="#244C6A", penwidth=2.0, comment="[Brooke Granger - B1] Limited referrals may increase the need for policy advocacy. However, this does not guarantee that advocacy will increase."];
+  policy_advocacy -> state_scope_of_practice_laws [label="+ (delay)", style="dashed", color="#2E6B38", penwidth=2.5, comment="[Brooke Granger - B1] Policy advocacy may encourage less restrictive scope-of-practice laws. However, policy changes take time and are not guaranteed."];
+
+  // --------------------------------------------------------------------------
+  // LOOP R2 (Sienna Hernandez)
+  // --------------------------------------------------------------------------
+  income_security -> difficulty_raising_funds [label="-", xlabel="R2: Reinforcing loop", color="#5B50A5", penwidth=2.5, comment="[Sienna Hernandez - R2] Lower financial resources plausibly increase financing difficulty. Difficulty meeting basic expenses was associated with later presentation [11]; [9] describes payment strategies. Proposed income-to-fundraising mechanism, not an estimated causal effect."];
+  difficulty_raising_funds -> abortion_care_delay [label="+", color="#5B50A5", penwidth=2.5, comment="[Sienna Hernandez - R2] Financial barriers were associated with presentation after 10 weeks [11]; commentary [13] explains delays while raising funds. Evidence supports the proposed positive direction, not proof of individual causal effects."];
+  abortion_care_delay -> household_out_of_pocket_spending [label="+ (conditional; delay)", style="dashed", color="#244C6A", penwidth=2.0, comment="[Sienna Hernandez - R2] Commentary [13] describes chasing the fee as pregnancy advances. [10] discusses gestation-related costs but does not test delay causing higher payments. Actual spending depends on coverage, aid, method, and obtaining care; retain conditional dashed link."];
+  household_out_of_pocket_spending -> income_security [label="- (conditional; delay)", style="dashed", color="#244C6A", penwidth=2.0, comment="[Sienna Hernandez - R2] [9] reports delaying expenses to finance abortion; [10] estimates costs relative to resources after subsistence needs. Supports household financial strain, not proven reduced stable earnings. Return to shared income security remains a conditional hypothesis."];
+
+  // --------------------------------------------------------------------------
+  // LOOP B2 (Arelie Orozco - Module 7 Revised)
+  // --------------------------------------------------------------------------
+  obstetric_maternity_care_availability -> medical_device_availability [label="+", xlabel="B2: Balancing loop", color="#2E6B38", penwidth=2.5, comment="[Arelie Orozco - B2] Active facilities maintain inventory of MVA kits and devices [5]"];
+  medical_device_availability -> specialty_care_referral_availability [label="+", color="#FFF3E0", penwidth=2.5, comment="[Arelie Orozco - B2] Equipment availability enables procedural referrals [6]"];
+  specialty_care_referral_availability -> reimbursement_requirements [label="+ (conditional; delay)", style="dashed", color="#2E6B38", penwidth=2.5, comment="[Arelie Orozco - B2] High referral volume can trigger payer audit mandates and prior authorizations, depending on state Medicaid and insurer rules [8]"];
+  reimbursement_requirements -> obstetric_maternity_care_availability [label="- (conditional; delay)", style="dashed", color="#2E6B38", penwidth=2.5, comment="[Arelie Orozco - B2] Onerous billing rules and delayed reimbursements erode safety-net clinic operating margins over time, though closure thresholds vary by facility reserves [7]"];
+
+  // --------------------------------------------------------------------------
+  // LOOP R3 (Anthony Vuongo)
+  // --------------------------------------------------------------------------
+  health_communication_effectiveness -> out_of_state_travel_burden [label="-", xlabel="R3: Reinforcing loop", color="#E65100", penwidth=2.5, comment="[Anthony Vuongo - R3] Effective public messaging helps navigate legal options (WHO 2025)"];
+  out_of_state_travel_burden -> abortion_fund_capacity [label="- (delay)", style="dashed", color="#A52714", penwidth=2.0, comment="[Anthony Vuongo - R3] Surge in travel needs drains local abortion fund reserves (Guttmacher 2023)"];
+  abortion_fund_capacity -> household_out_of_pocket_spending [label="-", color="#A52714", penwidth=2.5, comment="[Anthony Vuongo - R3] Higher fund grant capacity reduces out-of-pocket burden (Guttmacher 2023)"];
+  household_out_of_pocket_spending -> health_communication_effectiveness [label="- (delay)", style="dashed", color="#244C6A", penwidth=2.5, comment="[Anthony Vuongo - R3] Unexpected costs degrade public trust in health guidance (APHA 2023)"];
+
+  // --------------------------------------------------------------------------
+  // CENTRAL OUTCOME INTEGRATION & CONTEXTUAL EDGES
+  // --------------------------------------------------------------------------
+  specialty_care_referral_availability -> access_to_care [label="+", color="#2E6B38", penwidth=2.5, comment="[Integration] Completed specialty care referrals directly expand reproductive care access [5, 6]"];
+  abortion_care_delay -> access_to_care [label="-", color="#A52714", penwidth=2.5, comment="[Integration] Delays in obtaining care reduce timely access and can push patients past gestational limits [11, 13]"];
+  abortion_fund_capacity -> access_to_care [label="+ (conditional)", style="dashed", color="#A52714", penwidth=2.0, comment="[Integration] Mutual aid grants subsidize care access directly when funds reach patients [1, 13]"];
+
+  bundled_payment_use -> household_out_of_pocket_spending [label="+/-", style="dashed", color="#244C6A", comment="Bundled payments offer predictable pricing but require upfront capital (ANSIRH 2024)"];
+  occupational_stratification_by_race_gender -> income_security [label="- (hypothesis)", style="dashed", color="#5B50A5", penwidth=2.0, comment="[Sienna Hernandez - Context] Hypothesized effect of concentration in lower-paid insecure work; direct evidence still needed"];
+  income_security -> medicaid_enrollment [label="- (conditional hypothesis)", style="dashed", color="#5B50A5", penwidth=2.0, comment="[Sienna Hernandez - Context] Income-related enrollment pathway depends on eligibility and take-up; [3] provides policy context, not proof of this arrow"];
+  medicaid_enrollment -> household_out_of_pocket_spending [label="- (if abortion covered)", style="dashed", color="#244C6A", penwidth=2.0, comment="[Sienna Hernandez - Context] [9] found lower out-of-pocket burdens where state Medicaid covers abortion; [3] explains coverage rules. Enrollment alone is insufficient: service coverage and usable benefits are required. Conditional negative pathway; observational evidence."];
+  out_of_state_travel_burden -> difficulty_raising_funds [label="+", color="#A52714", penwidth=2.5, comment="[Sienna Hernandez - Context] Out-of-state travel was associated with greater estimated catastrophic expenditure [10]; geographic and financial barriers were associated with later presentation [11]. Proposed travel-to-financing mechanism, not direct causal proof."];
+  abortion_fund_capacity -> difficulty_raising_funds [label="- (if assistance reaches patient)", style="dashed", color="#A52714", penwidth=2.0, comment="[Sienna Hernandez - Context] [13] discusses assistance organizations and funding needs. Hypothesis: aid reaching patients reduces financing gaps; these sources do not estimate the causal effect of aggregate fund capacity."];
+  specialty_care_referral_availability -> abortion_care_delay [label="- (if timely/appropriate)", style="dashed", color="#2E6B38", penwidth=2.0, comment="[Sienna Hernandez - Context] Hypothesis: timely appropriate referrals reduce search delays. [11] examines geographic barriers, not referral effectiveness; direct evidence for this particular arrow remains needed."];
+}
+
+// ============================================================================
+// MODULE 4 - 7: ELEMENT RECONSIDERATION & REFLECTION NOTES
+// ============================================================================
+//
+// 1. RECONSIDERATION OF EXCLUDED TEMPLATE ELEMENTS:
+//
+// - primary_care_visit_capacity (Care Providers):
+//   DECISION: Remain Excluded.
+//   STRUCTURAL REASONING: Our map explicitly isolates 'primary_care_clinician_supply' and 'specialty_care_referral_availability'. Including generic visit capacity creates redundant parallel paths without adding distinct systemic feedback regarding gestational legal deadlines [ACOG 2023].
+//   CITATION: American College of Obstetricians and Gynecologists (2023), "Advanced Practice Clinicians and Abortion Care Provision."
+//
+// - uninsured_population_size (Financing / Insurance):
+//   DECISION: Reconsider for Future Inclusion (Currently Excluded).
+//   STRUCTURAL REASONING (Sienna revision): Uninsured status and Medicaid enrollment are distinct. Abortion coverage depends on state policy and exceptions, and other assistance may pay costs. Keep excluded for now because R2 focuses on financing difficulty; revisit to compare coverage groups [3, 9].
+//   CITATION: KFF (2024), "The Hyde Amendment and Coverage for Abortion Services Under Medicaid in the Post-Roe Era."
+//
+// - housing_stability (Structural Determinants):
+//   DECISION: Remain Excluded.
+//   STRUCTURAL REASONING: Travel and lodging costs resulting from local care bans are modeled directly via 'out_of_state_travel_burden', while household liquid capital is captured by 'income_security'. Adding housing stability duplicates these mechanisms without creating a distinct feedback loop [ANSIRH 2024].
+//   CITATION: ANSIRH (2024), "Abortion seekers, particularly those who must travel out of state are at higher risk of incurring catastrophic health expenditures."
+//
+// - trust_in_health_institutions (Public Health):
+//   DECISION: Reconsider for Future Inclusion (Currently Excluded).
+//   STRUCTURAL REASONING: Trust moderates whether patients act on public health messaging. However, 'health_communication_effectiveness' currently serves as the primary operational proxy in Loop R3 to prevent over-complicating the public health feedback flow [WHO 2025].
+//   CITATION: World Health Organization (2025), "Abortion care guideline, 2nd ed."
+//
+// - occupational_stratification_by_race_gender (Structural Inequities):
+//   DECISION: Retain as contextual element, remove from owned closed loop.
+//   STRUCTURAL REASONING: Employment patterns may shape income, but the current sources do not establish reproductive-care spending changing occupational segregation. Its income connection remains explicitly hypothetical.
+//
+// - medicaid_enrollment (Financing / Insurance):
+//   DECISION: Retain, specify pregnant women ages 14-44, condition spending link.
+//   STRUCTURAL REASONING: Enrollment and service coverage are different; coverage must be usable for patient spending to decrease [3, 9].
+//
+// - household_out_of_pocket_spending (Funding):
+//   DECISION: Retain and specify reproductive care, including abortion.
+//   STRUCTURAL REASONING: Payments can strain household resources [9, 10], but actual spending does not measure unmet need. Income security is not redefined as financial strain.
+//
+// 2. PROPOSAL OF NEW ELEMENTS (NOT IN ORIGINAL TEMPLATE):
+//
+// - Proposed Element 1: Out-of-state travel burden
+//   AREA: Structural Determinants / Geographic Access
+//   STRUCTURAL JUSTIFICATION: Converts state policy bans into indirect household expenses (lodging, mileage, childcare, lost wages), creating a crucial structural link between state restrictions and household out-of-pocket financial strain [Guttmacher 2023].
+//   CITATION: Guttmacher Institute (2023), "The High Toll of US Abortion Bans: Nearly One in Five Patients Now Traveling Out of State for Abortion Care."
+//
+// - Proposed Element 2: Abortion fund capacity
+//   AREA: Funding / Practical Support
+//   STRUCTURAL JUSTIFICATION: Represents the capacity of nonprofit abortion funds to provide financial and practical assistance. Grants can reduce household out-of-pocket spending when Medicaid does not cover abortion or patients cannot use that coverage [ANSIRH 2024; Guttmacher 2023].
+//   CITATION: ANSIRH (2024); Guttmacher Institute (2023).
+//
+// - Proposed Element 3: Policy advocacy
+//   AREA: Public Health
+//   STRUCTURAL JUSTIFICATION: Limited access to reproductive care may increase pressure for advocacy. Patients and organizations can then push for changes to scope-of-practice laws that improve access. This provides the proposed mechanism that closes B1, and policy change may take time.
+//
+// - Proposed Element 4: Difficulty raising funds for abortion care
+//   AREA: Financing / Access.
+//   STRUCTURAL JUSTIFICATION: Separates financing gaps from payments. [9] describes raising funds through delayed expenses; [11] associates financial barriers with later presentation; [13] explains the mechanism.
+//   CITATION: Jones (2024) [9]; Mackinnon Krems et al. (2024) [11]; Weitz (2024) [13].
+//
+// - Proposed Element 5: Delay in obtaining abortion care
+//   AREA: Care Providers / Access.
+//   STRUCTURAL JUSTIFICATION: Financial/geographic obstacles are associated with later presentation [11]. Chasing the fee [13] supports a proposed return to higher costs, conditional on coverage and actual receipt of care.
+//   CITATION: Mackinnon Krems et al. (2024) [11]; Weitz (2024) [13].
+//
+// 3. TEAM MODULE 7 REVISIONS & LIMITS OF EVIDENCE:
+//
+// - SIENNA R2 RESEARCH REVISION: Older owned sources replaced with 2024 publications.
+//   Retain shared elements and teammates' definitions. Two negative arrows make R2 reinforcing.
+//   [9], [10], [11] are observational research; [13] is commentary; [3] is policy context.
+//   Publication after Dobbs does not imply post-Dobbs data: [9] uses June 2021-July 2022;
+//   [10] uses January-June 2019; [11] uses October 2019-March 2020.
+//   These studies inform mechanisms, not effects caused by Dobbs or the complete loop.
+//   Studies do not uniformly isolate pregnant women ages 14-44.
+//   Income security means stable resources/earnings in the shared map; evidence about
+//   basic-needs strain does not prove a lasting earnings loss. Keep return conditional.
+//   Required fees and actual payments differ; aid, coverage, method, and nonreceipt matter.
+//
+// - MODULE 7 REVISIONS - Brooke Granger (Loop B1):
+//   After reviewing my B1 balancing loop, I revised my explanations to better describe how the elements affect each other.
+//   I noted that less restrictive state scope-of-practice laws may allow more existing healthcare professionals to provide abortion care. However, healthcare professionals still face many barriers like limited training and organizational policies (Neufield & Mark, 2024) [14].
+//   I also recognized that having more primary care clinicians may improve referrals, but it depends on the availability of specialty care services. Fine et al. (2026) [15] explain that additional training and referral networks may help improve access to abortion care.
+//   This helped me realize that having more healthcare professionals does not guarantee that more referrals will become available. Therefore, I marked this relationship as conditional.
+//   I also reconsidered how limited referrals may create a greater need for policy advocacy, but this does not mean that advocacy efforts will increase or lead to state laws being changed.
+//   These revisions helped strengthen the reasoning behind my feedback loop, while acknowledging that some relationships still need more research.
+//
+// - MODULE 7 REVISIONS - Arelie Orozco (Loops B2 & R1):
+//   In Loop B2, I retained solid arrows for facility-to-device procurement and device-to-referral capacity [5, 6], but marked the downstream payer audit and facility closure links as dashed and conditional (+ conditional; delay / - conditional; delay). While March of Dimes (2023) [7] and Shadow et al. (2026) [8] document administrative drag and maternity care deserts, the exact financial tipping point before unit closure varies by clinic cash reserves and state Medicaid rates.
+//   In Loop R1, I connected out-of-state travel burden directly into the shared target outcome ('access_to_care') and marked the return path to 'income_security' as conditional and delayed, acknowledging that long-term economic disruption depends on whether patients secure mutual aid or experience forced birth [1, 2, 10, 13].
